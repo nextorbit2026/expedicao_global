@@ -1,0 +1,37 @@
+/* Camada visual adicionada ao jogo existente; as regras e os controles continuam no jogo.js. */
+.hero{isolation:isolate}
+.hero-ring{background:linear-gradient(145deg,rgba(19,87,94,.18),rgba(8,47,57,.48)),url('assets/expedicao-mapa-v1.png') center/cover no-repeat;border:3px solid rgba(195,241,219,.58);box-shadow:0 0 0 12px rgba(155,224,198,.09),0 24px 50px rgba(0,0,0,.25)}
+.hero::after{content:"";position:absolute;right:1%;bottom:1%;width:145px;height:135px;background:url('assets/bau-conhecimento-v1.png') center/contain no-repeat;filter:drop-shadow(0 12px 13px rgba(0,0,0,.28));pointer-events:none;z-index:2;animation:exp-bau-balanca 3.8s ease-in-out infinite}
+.hero img,.hero-fallback{z-index:1}
+@keyframes exp-bau-balanca{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+
+/* A ilustração acompanha o SVG rolável, inclusive em telas pequenas. */
+.map>svg{background:linear-gradient(180deg,rgba(10,65,69,.12),rgba(8,45,51,.48)),url('assets/expedicao-mapa-v1.png') center/cover no-repeat}
+.map svg svg{width:80px;height:80px;min-width:0}
+.node.locked{opacity:.78}
+.map::after{content:"";position:absolute;inset:-20%;pointer-events:none;z-index:1;opacity:.18;background:linear-gradient(110deg,transparent 37%,rgba(245,255,236,.65) 49%,transparent 58%);transform:translateX(-70%);animation:exp-brilho-mar 9s ease-in-out infinite}
+@keyframes exp-brilho-mar{0%,18%{transform:translateX(-70%)}75%,100%{transform:translateX(70%)}}
+.node:not(.locked) .isle svg{transform-box:fill-box;transform-origin:center bottom;animation:exp-ilha-flutua 3.8s ease-in-out infinite}
+.node:nth-of-type(2n) .isle svg{animation-delay:-1.3s}
+@keyframes exp-ilha-flutua{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+
+/* A imagem da carta se mexe, mas a carta em si continua livre para ser arrastada. */
+.card:not(.back):not(.back2) .c-art{animation:exp-arte-carta 2.8s ease-in-out infinite;transform-origin:center}
+@keyframes exp-arte-carta{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+.card:not(.back):not(.back2)::after{content:"✦";position:absolute;right:20px;bottom:26px;color:#e6b84f;font-size:1.05rem;pointer-events:none;animation:exp-estrela 2.6s ease-in-out infinite}
+@keyframes exp-estrela{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+
+/* O baú celebra cada ilha; o símbolo da ilha fica visível como um selo. */
+.trophy-art{position:relative;width:210px;height:165px;background:url('assets/bau-conhecimento-v1.png') center/contain no-repeat}
+.trophy-art svg{position:absolute;width:64px;height:64px;right:0;top:10px;padding:4px;border-radius:18px;background:#edf9ed;box-shadow:0 7px 14px rgba(23,52,59,.16);animation:exp-arte-carta 2.8s ease-in-out infinite}
+
+/* Comparação educativa das duas cartas de cenário. */
+[data-diversification][aria-pressed=true]{border-color:#2a7d76;background:#eaf7ef;box-shadow:0 0 0 1px #2a7d76}
+.diversification-result{margin-top:1rem;padding:1.1rem;border-radius:16px;background:#e8f6eb;color:#245449;animation:sceneIn .35s ease both}
+.diversification-result p{line-height:1.5;margin:.45rem 0 1rem}
+.diversification-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.diversification-values div{display:flex;flex-direction:column;gap:.3rem;background:#fff;border-radius:12px;padding:.8rem;color:#416a5d;font-size:.86rem}
+.diversification-values b{font-size:1.1rem;color:#1f5b48}
+
+@media(max-width:760px){.hero::after{width:92px;height:92px;right:3%;bottom:0}.map svg svg{width:80px;height:80px;min-width:0}.trophy-art{width:175px;height:140px}.trophy-art svg{width:55px;height:55px}.diversification-values{grid-template-columns:1fr}.diversification-values div{flex-direction:row;justify-content:space-between;align-items:center}}
+@media(prefers-reduced-motion:reduce){.hero::after,.map::after,.node:not(.locked) .isle svg,.card:not(.back):not(.back2) .c-art,.card:not(.back):not(.back2)::after,.trophy-art svg{animation:none!important}}
